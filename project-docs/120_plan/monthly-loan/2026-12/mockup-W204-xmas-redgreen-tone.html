@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>W-204 12월 merry X-mas 대출 — 레드&그린 톤&매너 샘플 (3안)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #EDEDED;
+    padding: 40px 16px;
+    margin: 0;
+  }
+  .frame {
+    max-width: 480px;
+    margin: 0 auto 56px;
+  }
+  .label {
+    font-weight: 800;
+    font-size: 15px;
+    color: #222;
+    margin-bottom: 10px;
+  }
+  .desc {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  h1.demo {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #fff;
+    padding: 20px 12px;
+    border-radius: 8px;
+    margin: 0;
+    text-align: center;
+    word-break: keep-all;
+    line-height: 1.4;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+  h1.demo span.txt { position: relative; z-index: 2; }
+
+  /* 눈송이/별 장식 공통 */
+  .deco {
+    position: absolute;
+    font-size: 14px;
+    z-index: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.45));
+  }
+  .d1 { top: 8px;    left: 14%; }
+  .d2 { top: 14px;   right: 12%; font-size: 10px; }
+  .d3 { bottom: 10px; left: 8%;  font-size: 10px; }
+  .d4 { bottom: 12px; right: 20%; }
+
+  /* ── 안 1: 그린 베이스 + 레드 하단 바(스웨터 배색) ── */
+  .v1 {
+    background: #1B5E3B;
+    border-bottom: 8px solid #C8313A;
+    border-radius: 8px 8px 4px 4px;
+  }
+
+  /* ── 안 2: 레드 그라데이션 + 그린 포인트 라인 ── */
+  .v2 {
+    background: linear-gradient(135deg, #C8313A 0%, #A3222B 100%);
+  }
+  .v2::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, #1B5E3B 0 14px, #0F3D26 14px 28px);
+  }
+
+  /* ── 안 3: 크리스마스 스웨터(추천 ⭐) — 그린 바탕 + 레드/화이트 패턴 보더 ── */
+  .v3 {
+    background: #1B5E3B;
+  }
+  .v3::before {
+    /* 상단 "스웨터 니트" 느낌의 레드-화이트 지그재그 보더 */
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 10px;
+    background:
+      linear-gradient(135deg, #C8313A 25%, transparent 25%) 0 0/16px 16px,
+      linear-gradient(-135deg, #C8313A 25%, transparent 25%) 0 0/16px 16px,
+      #F7F3EA;
+    z-index: 1;
+  }
+  .v3::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 10px;
+    background:
+      linear-gradient(135deg, #C8313A 25%, transparent 25%) 0 0/16px 16px,
+      linear-gradient(-135deg, #C8313A 25%, transparent 25%) 0 0/16px 16px,
+      #F7F3EA;
+    z-index: 1;
+  }
+
+  /* 본문 미리보기 */
+  .body-preview {
+    margin-top: 14px;
+    background: #FFFDF8;
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid #F0E4D8;
+  }
+  .accent-note {
+    border-left: 6px solid #1B5E3B;
+    background: #FBEEEC;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #3B2B22;
+    line-height: 1.6;
+  }
+  .cta-btn {
+    display: block;
+    margin-top: 16px;
+    background: #C8313A;
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(200,49,58,0.35);
+  }
+  .badge {
+    display: inline-block;
+    background: #1B5E3B;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-top: 10px;
+  }
+  .red-text {
+    color: #C8313A;
+    font-weight: 800;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  .swatches {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .sw {
+    flex: 1 1 60px;
+    min-width: 60px;
+    height: 44px;
+    border-radius: 6px;
+    font-size: 9px;
+    color: #fff;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 3px;
+    letter-spacing: -0.2px;
+  }
+  .note {
+    max-width: 480px;
+    margin: 0 auto 40px;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.7;
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .note b { color: #C8313A; }
+</style>
+</head>
+<body>
+
+  <div class="note">
+    <b>W-204 / 12월 merry X-mas 대출 — 레드&그린 톤&매너 샘플 3안</b><br>
+    사장님 지시(2026-11-29): "크리스마스 스웨터의 레드&그린으로, 전체 페이지 말고 일부 샘플로."<br>
+    §5 기존 제안("홀리데이 그린" 단색 위주)을 레드&그린 투톤으로 재조정. 3안 중 택 1 하시면 §5 CSS 테마로 확정 반영.<br>
+    색상: 그린 <b>#1B5E3B</b> / 레드 <b>#C8313A</b> / 배경 크림 <b>#FFFDF8</b>
+  </div>
+
+  <div class="frame">
+    <div class="label">안 1 — 그린 베이스 + 레드 하단 바</div>
+    <div class="desc">짙은 그린(#1B5E3B) 바탕에 레드(#C8313A) 두꺼운 하단 보더. 가장 단순하고 차분하게 "스웨터 배색"만 가져온 버전.</div>
+    <h1 class="demo v1">
+      <span class="deco d1">❄️</span>
+      <span class="deco d2">⭐</span>
+      <span class="deco d3">❄️</span>
+      <span class="deco d4">⭐</span>
+      <span class="txt">1️⃣2️⃣🈷️ merry 🎄X-mas 대출<br></span>
+    </h1>
+  </div>
+
+  <div class="frame">
+    <div class="label">안 2 — 레드 그라데이션 + 그린 체크 포인트</div>
+    <div class="desc">레드(#C8313A→#A3222B) 그라데이션 바탕 + 하단에 그린 체크무늬 포인트 라인. 더 축제 느낌, CTA 버튼과 톤이 겹칠 수 있음.</div>
+    <h1 class="demo v2">
+      <span class="txt">1️⃣2️⃣🈷️ merry 🎄X-mas 대출<br></span>
+    </h1>
+  </div>
+
+  <div class="frame">
+    <div class="label">안 3 — 크리스마스 스웨터(추천 ⭐)</div>
+    <div class="desc">그린(#1B5E3B) 바탕 + 상하단에 <b>레드-화이트 니트 지그재그 패턴 보더</b>(CSS만으로 구현, 이미지 불필요). "스웨터" 느낌이 가장 직접적으로 드러남. 본문은 레드를 CTA·포인트로만 절제 사용.</div>
+    <h1 class="demo v3" style="padding-top:26px; padding-bottom:26px;">
+      <span class="txt">1️⃣2️⃣🈷️ merry 🎄X-mas 대출<br></span>
+    </h1>
+
+    <div class="body-preview">
+      <div class="accent-note">
+        <em>"캐럴이 흐르는 계절,<br>연말 준비에 온기를 더해요."</em><br><br>
+        <strong>트리 불빛이 반짝이는 12월, [써주세요.]에서<br>1️⃣2️⃣🈷️ merry 🎄X-mas 대출을 만나보세요.</strong><br>
+        산타 선물 보따리 채우듯, 연말 준비도 미리미리. 설레는 연말, 마음까지 조급해지지 않도록 포근하게 채워드립니다. 🎄🎁
+      </div>
+      <div class="badge">👉🏻 웨이팅: 매월 1~25일</div><br>
+      <div class="badge" style="background:#C8313A; margin-left:6px;">🎅 산타🎅대출: 연중 상시</div>
+      <a class="cta-btn">1️⃣2️⃣🈷️ merry 🎄X-mas 대출 신청하기 →</a>
+      <div class="red-text">레드(#C8313A)는 이렇게 CTA·강조 배지로만 절제해서 사용</div>
+      <div class="swatches">
+        <div class="sw" style="background:#1B5E3B">green<br>#1B5E3B</div>
+        <div class="sw" style="background:#C8313A">red<br>#C8313A</div>
+        <div class="sw" style="background:#A3222B">red-dark<br>#A3222B</div>
+        <div class="sw" style="background:#F7F3EA; color:#1B5E3B">cream<br>#F7F3EA</div>
+        <div class="sw" style="background:#3B2B22">text<br>#3B2B22</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
