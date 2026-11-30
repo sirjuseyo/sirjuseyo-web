@@ -234,7 +234,40 @@ const MONTH_CONFIGS = {
     ctaText: '1️⃣1️⃣🈷️ 든든한 🫙월동준비 대출 신청하기 →',
     step4ReviewDisplay: '2026년 12월 1일 ~ 5일',
   },
-  // ← 12월 이후 여기에 추가 (activePeriod.start = 11월 26일, end = 12월 25일)
+  // T-207 WT-207: 12월 merry X-mas 대출 (기획서 PLAN_2026-12_크리스마스_기획서.md §4-1 확정값)
+  // 정책: 과거 월 워딩이 현재 월에 노출되면 안 되므로 하드코딩 대신 이 config를 참조한다
+  // ⚠️ applyPeriod/reviewPeriod는 "웨이팅 전용" 값이다(§0-3) — 롸잇나우·이벤트·블랙찬스는
+  //    이 config의 날짜 필드로 게이팅되지 않고 연중무휴(서버 공통 25일 마감 버그 수정 반영)
+  '2026-12': {
+    activePeriod: {
+      start: '2026-11-26',  // 11월 26일
+      end:   '2026-12-25',  // 12월 25일
+    },
+    loan: {
+      name: '1️⃣2️⃣🈷️ merry 🎄X-mas 대출',
+      emoji: '🎄',
+      concept: 'merry X-mas',
+    },
+    event: {
+      period: '12월 한정 스페셜티',
+      name: '산타🎅대출',
+    },
+    applyPeriod: {
+      start: '2026-12-01',
+      end: '2026-12-25',
+    },
+    reviewPeriod: {
+      start: '2027-01-01',
+      end: '2027-01-05',
+      display: '2027년 1월 1일 ~ 5일 / 매일',
+    },
+    pointDeadline: '2027년 1월 25일',
+    subscribeStart: '2026.11.26',
+    detailUrl: '/monthly-loan/2026-12/',
+    ctaText: '1️⃣2️⃣🈷️ merry 🎄X-mas 대출 신청하기 →',
+    step4ReviewDisplay: '2027년 1월 1일 ~ 5일',
+  },
+  // ← 1월 이후 여기에 추가 (activePeriod.start = 12월 26일, end = 1월 25일)
 };
 
 // ✅ 자동 감지: 오늘이 activePeriod(전월 26일 ~ 당월 25일) 안에 있는 config 선택
