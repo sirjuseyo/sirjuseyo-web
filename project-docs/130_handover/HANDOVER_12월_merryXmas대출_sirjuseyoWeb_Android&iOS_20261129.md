@@ -1,10 +1,10 @@
 # 핸드오버: 12월 월별 대출 콘텐츠 반영 요청
 
-**작성일:** 2026-11-29
+**작성일:** 2026-11-29 (이미지 섹션 갱신: 2026-11-30)
 **작성자:** 쮸티12-6호 (ClaudeCode Web)
 **수신:** 안드로이드(Kotlin) / iOS(Swift) 개발자
 **목적:** 써주세요 앱의 월별 대출 모듈을 11월 "든든한 월동준비 대출"에서 12월 "merry X-mas 대출"로 콘텐츠 전환
-**참조 소스:** `sirjuseyoWeb` 레포 `project-docs/120_plan/monthly-loan/2026-12/PLAN_2026-12_크리스마스_기획서.md`(v0.11, 쮸티12-6호 작성), 써주세요 앱 깃 & 배포 관리자(Ser7-6호)가 전달한 12월 사전기획서(1차+2026-11-29 정책보완 수정본)
+**참조 소스:** `sirjuseyoWeb` 레포 `project-docs/120_plan/monthly-loan/2026-12/PLAN_2026-12_크리스마스_기획서.md`(v0.12, 쮸티12-6호 작성), 써주세요 앱 깃 & 배포 관리자(Ser7-6호)가 전달한 12월 사전기획서(1차+2026-11-29 정책보완 수정본)
 
 ---
 
@@ -64,16 +64,19 @@
 
 ---
 
-## 5. 이미지 에셋 4종 — 경로(제작 대기)
+## 5. 이미지 에셋 4종 — 경로(✅ 로컬 배치·압축 완료, 2026-11-30)
 
-아직 실제 이미지 제작·배치 전입니다(대표님이 직접 작업 예정). 아래는 확정된 파일명·배치 경로이며, 배치 완료 후 별도 회신합니다.
+로컬 배치·압축 완료했습니다. 아직 DEV/PRD 배포 전이라 레포 상대경로만 우선 전달하며, 배포 완료 후 라이브 URL을 별도 회신합니다.
 
-| # | 파일명(확정) | 레포 경로(상대, 예정) | 규격 | 모드 |
-|---|---|---|---|---|
-| ① 히어로 | `Market-Lights_Dec-Loan-001.jpg` | `monthly-loan/2026-12/assets/Market-Lights_Dec-Loan-001.jpg` | 1686×933 | RGB |
-| ② 하단 이벤트 | `Gift-Wrap_Dec-Loan-001.jpg` | `monthly-loan/2026-12/assets/Gift-Wrap_Dec-Loan-001.jpg` | 1686×933 | RGB |
-| ③ 홈 gift-box | `Ornament-Gift_Dec-Loan.png` | `monthly-loan/2026-12/assets/Ornament-Gift_Dec-Loan.png` | 1536×1024 | **RGBA 투명** — 반드시 `.png`로 사용(`.jpg`로 쓰면 투명 배경이 흰 사각형이 됨) |
-| ④ 앱 배너 | `banner_xmas-dec-001_gitlab.png` | `monthly-loan/2026-12/assets/banner_xmas-dec-001_gitlab.png` | 1983×793 | RGB — GitLab 담당자가 별도 업로드 예정 |
+| # | 파일명(확정) | 레포 경로(상대) | 실측 규격 | 모드 | 최종 용량 |
+|---|---|---|---|---|---|
+| ① 히어로 | `Market-Lights_Dec-Loan-001.jpg` | `monthly-loan/2026-12/assets/Market-Lights_Dec-Loan-001.jpg` | 1685×933 ✅ | RGB | 480,643B(83.1%↓) |
+| ② 하단 이벤트 | `Gift-Wrap_Dec-Loan-001.jpg` | `monthly-loan/2026-12/assets/Gift-Wrap_Dec-Loan-001.jpg` | 1685×933 ✅ | RGB | 264,255B(88.4%↓) |
+| ③ 홈 gift-box | `Ornament-Gift_Dec-Loan.png` | `monthly-loan/2026-12/assets/Ornament-Gift_Dec-Loan.png` | 1536×1024 ✅ | **RGBA 투명 확인**(알파 실측) — 반드시 `.png`로 사용(`.jpg`로 쓰면 투명 배경이 흰 사각형이 됨) | 2,505,877B 원본 그대로(압축 안 함) |
+| ④ 앱 배너 | `banner_xmas-dec-001_gitlab.jpg` | `monthly-loan/2026-12/assets/banner_xmas-dec-001_gitlab.jpg` | 1983×793 ✅ | RGB — GitLab 담당자가 별도 업로드 예정. 텍스트(상품명·"OPEN")는 세리나 디자인에 이미 포함됨 | 358,835B(83.8%↓) |
+
+- GitHub 저장소: `https://github.com/sirjuseyo/sirjuseyo-web`(브랜치: `feature/T-211-dec-images` 등, 아직 `dev`/`main` 미반영)
+- 원본 PNG 4개도 같은 폴더에 백업 보존돼 있습니다(압축 전 원본 필요 시 `.jpg` 대신 `.png` 요청).
 
 - GitHub 저장소: `https://github.com/sirjuseyo/sirjuseyo-web`(브랜치: `feature/T-205-dec-loan-page` 등, 아직 `dev`/`main` 미반영)
 - 웹 CSS 테마는 "크리스마스 스웨터"(그린 `#1B5E3B` 메인 + 레드 `#C8313A` 포인트)로 확정했습니다. 산타🎅대출 관련 이미지 제작 시 **특정 산타클로스 캐릭터(빨간 옷+흰 수염 정형 디자인)를 직접 묘사하지 않도록** 주의해 주세요(저작권·초상 리스크 회피 — 선물·오너먼트·조명 등 오브제로 암시 권장).
