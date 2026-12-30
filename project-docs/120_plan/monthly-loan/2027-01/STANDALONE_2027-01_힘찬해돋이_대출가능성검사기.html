@@ -1775,9 +1775,12 @@ const LOAN_CONFIG = {
 };
 
 // 좌석 날짜 자동 생성 (MONTH_CONFIG.applyPeriod.start 기준)
+// T-228 WT-228: 한국시간(KST)에서 날짜가 -1일 되던 버그 수정 (W-228, 사장님 승인 2026-12-30)
+// 원인: 로컬 자정으로 만든 Date를 toISOString()(UTC)으로 잘라 KST에선 하루 앞섬. → 전 과정을 UTC 기준으로 통일
+// 영향: 좌석 기간·이자/원금 기한(WAITING_SEAT_RANGES). 시간대와 무관하게 입력 날짜 기준으로 계산됨
 function _addDays(dateStr, days) {
-  const d = new Date(dateStr + 'T00:00:00');
-  d.setDate(d.getDate() + days);
+  const d = new Date(dateStr + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
 function _generateSeatRanges(applyStart) {
