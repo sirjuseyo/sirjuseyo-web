@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W-218 1월 힘찬 해돋이 대출 — 웹 시안 (기획서 v0.3 2장·5장·6장 기준)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     W-218 / T-218 — 2027년 1월 "힘찬 해돋이 대출" 웹 시안 (mockup)
+     근거: PLAN_월별대출_2027년1월_힘찬해돋이대출기획서_..._20261230_v0.3.md
+       §2   이름·문구 (상품명/이벤트명/슬로건/다섯 줄)
+       §3   이벤트 필요 포인트 표, §4-0 좌석 구간표(요일 확인값)
+       §5   색 테마 "새해 해돋이" — 새벽 인디고 + 해돋이 주황
+       §5-1 타이틀 바 그라데이션 / .sunrise-strip
+       §6   이미지 4종 (본 시안은 CSS·SVG 임시 이미지, 실제 파일 도착 시 src 교체)
+     ※ 시안 전용 파일 — 운영 코드(index.html 등)와 무관. 기획서 "확정"은 사장님 컨펌 전 상태.
+     ============================================================ */
+  :root{
+    --indigo:#2F3E6E;      /* 메인: 새벽 인디고 */
+    --deep:#1F2A4D;        /* 메인(진함): 깊은 새벽 — 신청 버튼 글자(명암비 6.64:1) */
+    --plum:#7A4A6E;        /* 이음색: 여명 자두 */
+    --sun:#FF9A3D;         /* 포인트: 해돋이 주황 */
+    --sun-d:#F28A3C;       /* 포인트(진함): hover */
+    --bg:#F6F4F8;          /* 아침 안개(페이지) */
+    --card:#FFFBF4;        /* 아침 안개(카드·표) */
+    --ink:#2B2A33;         /* 본문 먹색 */
+    --red-alert:#C62828;   /* 할인·경고(월별 테마 아님, 불변) */
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Noto Sans KR',sans-serif;background:#E7E5EC;margin:0;padding:28px 12px 60px;color:var(--ink);}
+  .note{max-width:520px;margin:0 auto 22px;font-size:12px;line-height:1.6;color:#555;background:#fff;border:1px dashed #b9b4c9;border-radius:10px;padding:12px 14px;}
+  .note b{color:var(--deep);}
+  .frame{max-width:480px;margin:0 auto 44px;}
+  .label{font-weight:800;font-size:14px;color:#222;margin:0 0 4px;}
+  .desc{font-size:12px;color:#777;margin:0 0 10px;line-height:1.5;}
+  .page{background:#fff;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.12);padding:20px 18px 26px;}
+
+  /* ── §5-1 타이틀 바: 아래로 갈수록 밝아지는 해돋이 그라데이션 ── */
+  h1.sunrise-header{
+    background:linear-gradient(180deg,#1F2A4D 0%,#2F3E6E 55%,#7A4A6E 86%,#FF9A3D 100%);
+    color:#fff;border:none;box-shadow:0 10px 25px rgba(0,0,0,.25);
+    position:relative;overflow:hidden;
+    margin:0 0 16px;padding:28px 12px 30px;border-radius:8px;
+    text-align:center;font-size:1.2rem;font-weight:800;line-height:1.4;word-break:keep-all;
+  }
+  h1.sunrise-header .open{font-size:.85em;letter-spacing:1px;}
+  .sunrise-strip{height:6px;background:linear-gradient(90deg,#2F3E6E,#7A4A6E,#FF9A3D,#7A4A6E,#2F3E6E);}
+
+  /* ── §6 임시 이미지 ① 히어로(1686×933 느낌 16:9): 동해 해돋이 ── */
+  .img-hero{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.15);
+    background:linear-gradient(180deg,#2F3E6E 0%,#4b4a7d 38%,#9b5f7a 58%,#FF9A3D 72%,#ffc27a 78%);}
+  .img-hero .sun{position:absolute;left:50%;top:60%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle,#ffe3a8 0%,#ff7b3a 55%,#e8452c 100%);box-shadow:0 0 60px 22px rgba(255,154,61,.55);}
+  .img-hero .sea{position:absolute;left:0;right:0;bottom:0;height:30%;
+    background:linear-gradient(180deg,rgba(255,154,61,.85) 0%,#7A4A6E 38%,#1F2A4D 100%);}
+  .img-hero .glint{position:absolute;left:44%;width:12%;bottom:8%;height:20%;
+    background:repeating-linear-gradient(180deg,rgba(255,226,170,.85) 0 3px,transparent 3px 9px);filter:blur(.6px);}
+  .img-hero svg{position:absolute;left:0;bottom:0;width:100%;height:100%;}
+  .tmp-tag{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.45);color:#fff;font-size:10px;padding:2px 7px;border-radius:5px;z-index:3;}
+
+  blockquote.hero-copy{
+    margin:20px 0 0;font-size:1.05rem;line-height:1.7;text-align:center;
+    background:var(--card);border-left:6px solid var(--indigo);padding:16px 14px;border-radius:6px;
+  }
+  blockquote.hero-copy em{font-style:italic;font-weight:700;color:var(--deep);}
+  blockquote.hero-copy .body{font-size:.95rem;}
+
+  h2.section-title{font-size:18px;font-weight:800;color:var(--indigo);margin:34px 0 14px;border-bottom:3px solid #2F3E6E22;padding-bottom:5px;
+    background:linear-gradient(to right,var(--bg),#fff);line-height:1.4;}
+
+  /* 신청 절차 이미지 ② 임시 */
+  .img-step{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin-top:12px;
+    background:linear-gradient(120deg,#2F3E6E 0%,#7A4A6E 45%,#FF9A3D 100%);box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .img-step .window{position:absolute;right:8%;top:14%;width:34%;height:64%;border:6px solid #b98a5e;border-radius:6px;
+    background:linear-gradient(180deg,#2F3E6E,#FF9A3D);}
+  .img-step .floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:#b98a5e;}
+  .img-step svg{position:absolute;left:6%;bottom:14%;width:46%;}
+
+  /* 이벤트 박스 / 포인트 표 (§3) */
+  .event-box{background:var(--card);border:1px solid #e6e0ec;border-radius:12px;padding:16px;}
+  .event-title{margin:0 0 6px;font-size:1.1rem;font-weight:800;color:var(--indigo);}
+  .highlight{display:inline-block;background:#FFE9D2;color:#9a4a00;font-weight:700;font-size:.85rem;padding:3px 9px;border-radius:6px;}
+  .info{font-size:.8rem;color:#666;margin:6px 0 0;}
+  .amount-box{background:#fff;border:1px solid #2F3E6E33;border-left:5px solid var(--sun);border-radius:8px;padding:10px 12px;margin-top:10px;}
+  .amount-box .amount{font-weight:800;color:var(--deep);}
+  .amount-box .details{font-size:.82rem;color:#555;margin-top:3px;}
+
+  .callout-trim{border-radius:10px;overflow:hidden;border:1px solid #e6e0ec;margin-top:14px;}
+  .callout-box{background:var(--card);padding:14px 16px;border-left:6px solid var(--plum);font-weight:700;}
+  .callout-trim .callout-box{border-left:0;margin:0;}
+  .sub-note{margin:6px 0 0;font-size:.85em;color:var(--plum);font-weight:700;}
+
+  /* 표 — 머리칸 인디고 (§5) */
+  .tbl-wrap{overflow-x:auto;margin-top:12px;}
+  table.seat{width:100%;border-collapse:collapse;font-size:.8rem;background:var(--card);}
+  table.seat th{background:var(--indigo);color:#fff;padding:8px 6px;font-weight:700;border:1px solid #1F2A4D;white-space:nowrap;}
+  table.seat td{padding:8px 6px;border:1px solid #d9d3e3;text-align:center;}
+  table.seat td.red{color:var(--red-alert);font-weight:800;}
+  table.seat tr.review td{background:#FFF0DF;font-weight:700;}
+  .seat-badge{display:inline-block;padding:1px 6px;border-radius:5px;background:#eee;font-size:.75rem;}
+
+  /* 신청 버튼 (§5: 주황 배경 + 남색 글자, 흰 글자 금지) */
+  a.apply-btn{
+    display:block;margin-top:24px;text-align:center;text-decoration:none;
+    background:var(--sun);color:var(--deep);font-weight:800;font-size:1.05rem;line-height:1.4;
+    padding:16px 14px;border-radius:14px;box-shadow:0 4px 12px rgba(242,138,60,.4);
+    border:2px solid var(--deep);
+  }
+  a.apply-btn:hover,a.apply-btn.is-hover{background:var(--sun-d);}
+  .btn-compare{display:flex;gap:10px;margin-top:10px;font-size:11px;color:#777;}
+  .btn-compare>div{flex:1;text-align:center;}
+  .btn-compare .bad{display:block;background:var(--sun);color:#fff;padding:10px 4px;border-radius:10px;font-weight:800;margin-bottom:4px;}
+  .btn-compare .ok{display:block;background:var(--sun);color:var(--deep);padding:10px 4px;border-radius:10px;font-weight:800;margin-bottom:4px;}
+
+  /* 팔레트 */
+  .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;}
+  .sw{border-radius:10px;padding:10px 6px 8px;font-size:10.5px;text-align:center;line-height:1.35;border:1px solid #0001;}
+
+  /* ── 홈 카드 (index.html 구조 그대로: 브랜드 퍼플/오렌지 고정, §7-3) ── */
+  .home{background:#FAF7F2;border-radius:22px;max-width:480px;margin:0 auto;padding:18px 0 28px;box-shadow:0 4px 20px rgba(0,0,0,.12);overflow:hidden;position:relative;}
+  .home .hero{padding:16px 24px 76px;display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:start;}
+  .home h1{font-size:18px;font-weight:900;color:#1A1A2E;line-height:1.8;margin:0 0 10px;letter-spacing:-1px;}
+  .home h1 em{font-style:normal;color:#380097;}
+  .live-badge{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid #FF5400;border-radius:16px;padding:10px 12px;background:rgba(255,84,0,.05);min-width:68px;}
+  .live-badge .top{display:flex;align-items:center;gap:5px;}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:#FF5400;}
+  .live-main{font-size:.72rem;font-weight:700;color:#FF5400;white-space:nowrap;}
+  .live-div{width:100%;height:1px;background:rgba(255,84,0,.2);}
+  .live-sub{font-size:.68rem;font-weight:500;color:#FF5400;opacity:.75;}
+  .home .sub{grid-column:1/-1;font-size:.85rem;font-weight:300;color:#888;line-height:1.8;margin:0;}
+  .cards{padding:0 24px;position:relative;}
+  /* 선물상자 자리: 투명 PNG(③) 임시 SVG — 배경판 없이 물건만 */
+  .lamb{position:absolute;top:-118px;right:-8px;width:min(250px,60%);pointer-events:none;z-index:5;}
+  .main-card{background:#fff;border:2px solid #380097;border-radius:22px;padding:30px;position:relative;overflow:hidden;}
+  .main-card::before{content:'';position:absolute;top:-22px;right:-22px;width:88px;height:88px;background:#380097;border-radius:50%;opacity:.06;}
+  .main-tag{font-size:.85rem;font-weight:700;color:#380097;margin-bottom:10px;}
+  .main-title{font-size:1.4rem;font-weight:900;color:#1A1A2E;margin-bottom:6px;letter-spacing:-.5px;}
+  .main-sub{font-size:.85rem;font-weight:300;color:#888;margin-bottom:20px;}
+  .main-btn{display:block;text-align:center;background:#FF5400;color:#fff;font-size:1.1rem;font-weight:700;border-radius:14px;padding:15px 20px;text-decoration:none;}
+  .compare-bg{display:flex;gap:10px;max-width:480px;margin:10px auto 0;font-size:11px;color:#777;}
+  .compare-bg>div{flex:1;text-align:center;}
+  .chip{border-radius:10px;padding:8px 0 4px;}
+  .chip svg{width:70%;}
+</style>
+</head>
+<body>
+
+<div class="note">
+  <b>W-218 / T-218 · 1월 힘찬 해돋이 대출 웹 시안</b> (작성: 쮸티12-7호, 2026-12-30)<br>
+  기획서 v0.3의 <b>2장(이름·문구) · 5장(색) · 6장(이미지)</b>을 그대로 옮긴 시안입니다. 기획서의 "확정"은 댄디어빠쮸너야님 컨펌 전 상태입니다.<br>
+  이미지 ①②③은 <b>CSS·SVG 임시 이미지</b>(우상단 "임시" 표시)입니다. 실제 파일(<code>Sunrise-Sea_Jan-Loan-001.jpg</code> 등)이 오면 <code>src</code>만 교체합니다. 운영 코드는 수정하지 않았습니다.
+</div>
+
+<!-- ============ 시안 1: 소개 페이지 상단(히어로) ============ -->
+<div class="frame">
+  <p class="label">① 소개 페이지 상단 (히어로) — §2·§5-1·§6 ①</p>
+  <p class="desc">타이틀 바 = 새벽 남색→자두→주황 그라데이션(12월 지그재그 미사용). 슬로건·다섯 줄은 §2-2 전문 그대로.</p>
+  <div class="page">
+    <h1 class="sunrise-header">
+      [신청중] 1️⃣🈷️ 힘찬 🌅해돋이 대출
+      <span class="open">🅞🅟🅔🅝</span>
+    </h1>
+    <div class="img-hero">
+      <span class="tmp-tag">임시 ① 히어로</span>
+      <div class="sun"></div>
+      <div class="sea"></div>
+      <div class="glint"></div>
+      <!-- 앞쪽 소나무 가지·겨울 바위 실루엣 -->
+      <svg viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 90 L0 70 Q8 64 16 70 Q26 62 38 72 L44 90 Z" fill="#1a2140"/>
+        <path d="M118 0 Q132 8 146 6 Q154 6 160 12 L160 0 Z" fill="#1a2140"/>
+        <path d="M122 4 l10 5 M130 6 l8 6 M140 5 l9 6 M126 3 l6 8" stroke="#1a2140" stroke-width="1.2"/>
+        <path d="M128 4 l-3 7 M136 6 l-3 8 M146 6 l-3 7 M152 8 l-3 7" stroke="#2F3E6E" stroke-width="1.6"/>
+      </svg>
+    </div>
+    <blockquote class="hero-copy">
+      <em>"붉은 해가 떠오르는 아침,<br>새해 첫걸음에 힘을 보태요."</em><br><br>
+      <span class="body">
+        <strong>첫 해가 세상을 물들이는 1월, [써주세요.]에서<br>1️⃣🈷️ 힘찬 🌅해돋이 대출을 만나보세요.</strong><br>
+        복슬복슬한 양털처럼, 새해 살림도 폭신하게.<br>
+        새로 세운 계획이 흔들리지 않도록<br>
+        곁에서 든든하게 받쳐드립니다. 🌅🐑
+      </span>
+    </blockquote>
+  </div>
+</div>
+
+<!-- ============ 시안 2: 신청 절차 + 이벤트 + 신청 기간 + 표 ============ -->
+<div class="frame">
+  <p class="label">② 소개 페이지 본문 — 이벤트 대출·표·신청 절차 이미지 (§2·§3·§4·§5·§6 ②)</p>
+  <p class="desc">구분 띠 = 수평선에서 해가 뜨는 CSS 띠(.sunrise-strip). 표 머리칸 = 새벽 인디고. 이벤트명 <b>붉은양🐑대출</b>.</p>
+  <div class="page">
+    <h2 class="section-title" style="margin-top:0">🎊 이벤트 대출<br>::: 1️⃣🈷️ 한정 스페셜티</h2>
+    <div class="event-box">
+      <h3 class="event-title">붉은양🐑대출</h3>
+      <span class="highlight">적립 후 바로 심사</span>
+      <p class="info">* 크레딧 미션은 신용조회비용으로 사용됩니다.</p>
+      <p class="info">* 이자 미션은 이자 상환에 사용됩니다.</p>
+      <p class="info">* 원금 미션은 원금 상환에 사용됩니다.</p>
+      <div class="amount-box">
+        <div class="amount">20만 원</div>
+        <div class="details">크레딧 미션 4,500포 + 이자 미션(1%) 2,000포 + 원금 미션(2%) 4,000포 = 총 10,500포</div>
+      </div>
+      <div class="amount-box">
+        <div class="amount">10만 원</div>
+        <div class="details">크레딧 미션 4,500포 + 이자 미션(1%) 1,000포 + 원금 미션(1%) 1,000포 = 총 6,500포</div>
+      </div>
+      <p class="info" style="margin-top:12px">· 1️⃣🈷️ 힘찬 🌅해돋이 대출에도 30 ・50만 원은 이벤트 대출로 취급하지 않습니다.</p>
+    </div>
+
+    <h2 class="section-title">📆 대출 신청 기간</h2>
+    <div class="callout-trim">
+      <div class="sunrise-strip"></div>
+      <div class="callout-box">
+        👉🏻 웨이팅 대출: 매월 1일 ~ 25일
+        <p class="sub-note">이벤트 · 롸잇나우 · 블랙찬스는 연중 상시 신청 가능해요!</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">🗓️ 웨이팅 좌석 구간표 (2027년 1월)</h2>
+    <div class="tbl-wrap">
+      <table class="seat">
+        <thead><tr><th>구간</th><th>좌석</th><th>신청 기간</th><th>요일</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">Early Bird</td><td>🟨 Box Seat</td><td>2027/01/01 ~ 2027/01/05</td><td>금 ~ 화</td></tr>
+          <tr><td>🟪 VIP Seat</td><td>2027/01/06 ~ 2027/01/10</td><td>수 ~ 일</td></tr>
+          <tr><td>🟩 Royal Seat</td><td>2027/01/11 ~ 2027/01/15</td><td>월 ~ 금</td></tr>
+          <tr><td rowspan="2">Night Owl</td><td>🟦 Standard Seat</td><td>2027/01/16 ~ 2027/01/20</td><td>토 ~ 수</td></tr>
+          <tr><td>⬛️ Original Seat</td><td>2027/01/21 ~ 2027/01/25</td><td>목 ~ 월</td></tr>
+          <tr class="review"><td>심사</td><td>웨이팅·블찬현</td><td>2027/02/01 ~ 2027/02/05</td><td>월 ~ 금</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">🥊 옵션별 접수·심사</h2>
+    <div class="tbl-wrap">
+      <table class="seat">
+        <thead><tr><th>옵션</th><th>접수 기간</th><th>심사</th></tr></thead>
+        <tbody>
+          <tr><td>웨이팅</td><td>매월 1~25일</td><td>2027-02-01(월) ~ 02-05(금)</td></tr>
+          <tr><td>롸잇나우</td><td>연중</td><td>매일</td></tr>
+          <tr><td>블랙찬스(블찬원·블찬이)</td><td>연중</td><td>매일</td></tr>
+          <tr><td>블랙찬스(블찬현)</td><td>연중</td><td>2027-02-01(월) ~ 02-05(금)</td></tr>
+          <tr><td>이벤트 (붉은양🐑대출)</td><td>연중</td><td>매일</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">🔄 신청 절차<br>::: [1️⃣🈷️ 힘찬 🌅해돋이 대출] 신청 절차</h2>
+    <div class="img-step">
+      <span class="tmp-tag">임시 ② 신청 절차</span>
+      <div class="window"></div>
+      <div class="floor"></div>
+      <!-- 붉은 털실 양 인형 + 털실 뭉치 (손 없음) -->
+      <svg viewBox="0 0 200 110" aria-hidden="true">
+        <circle cx="52" cy="82" r="20" fill="#c23a35"/><path d="M36 78 q16 -14 32 0 M34 88 q18 -12 36 0" stroke="#e58b84" stroke-width="2" fill="none"/>
+        <circle cx="146" cy="86" r="16" fill="#b02f2c"/><path d="M134 82 q12 -10 24 0" stroke="#e58b84" stroke-width="2" fill="none"/>
+        <g><circle cx="100" cy="68" r="26" fill="#d4403a"/><g fill="#e0605a"><circle cx="82" cy="58" r="9"/><circle cx="96" cy="48" r="10"/><circle cx="114" cy="52" r="9"/><circle cx="122" cy="68" r="9"/><circle cx="78" cy="74" r="9"/></g>
+          <ellipse cx="100" cy="78" rx="14" ry="12" fill="#f3d4c0"/><circle cx="94" cy="76" r="2" fill="#2B2A33"/><circle cx="106" cy="76" r="2" fill="#2B2A33"/><ellipse cx="100" cy="82" rx="3" ry="2" fill="#a0453f"/>
+          <ellipse cx="82" cy="90" rx="5" ry="7" fill="#c23a35"/><ellipse cx="118" cy="90" rx="5" ry="7" fill="#c23a35"/></g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 시안 3: 신청 버튼 ============ -->
+<div class="frame">
+  <p class="label">③ 신청 버튼 — §5 (주황 배경 + 남색 글자)</p>
+  <p class="desc">흰 글자(12월 방식)는 주황 위에서 명암비 2.11:1로 읽기 어렵고, 남색 글자 <b>#1F2A4D</b>는 6.64:1(실측)입니다. 위: 실제 버튼(기본·hover) / 아래: 글자색 비교.</p>
+  <div class="page">
+    <a class="apply-btn" href="#" onclick="return false">1️⃣🈷️ 힘찬 🌅해돋이 대출 신청하기 →</a>
+    <a class="apply-btn is-hover" href="#" onclick="return false" style="margin-top:10px">1️⃣🈷️ 힘찬 🌅해돋이 대출 신청하기 → <span style="font-weight:500;font-size:.75rem">(hover 상태 #F28A3C)</span></a>
+    <div class="btn-compare">
+      <div><span class="bad">신청하기 →</span>흰 글자 2.11:1 ✗</div>
+      <div><span class="ok">신청하기 →</span>남색 글자 6.64:1 ✓</div>
+    </div>
+    <h2 class="section-title">🎨 색 팔레트 (§5)</h2>
+    <div class="palette">
+      <div class="sw" style="background:#2F3E6E;color:#fff">새벽 인디고<br>#2F3E6E</div>
+      <div class="sw" style="background:#1F2A4D;color:#fff">깊은 새벽<br>#1F2A4D</div>
+      <div class="sw" style="background:#7A4A6E;color:#fff">여명 자두<br>#7A4A6E</div>
+      <div class="sw" style="background:#FF9A3D;color:#1F2A4D">해돋이 주황<br>#FF9A3D</div>
+      <div class="sw" style="background:#F28A3C;color:#1F2A4D">진한 주황<br>#F28A3C</div>
+      <div class="sw" style="background:#F6F4F8;color:#2B2A33">아침 안개<br>#F6F4F8</div>
+      <div class="sw" style="background:#FFFBF4;color:#2B2A33">카드·표<br>#FFFBF4</div>
+      <div class="sw" style="background:#2B2A33;color:#fff">먹색 본문<br>#2B2A33</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 시안 4: 홈 카드 ============ -->
+<div class="frame">
+  <p class="label">④ 홈 카드 — §2 홈 카드 짧은 제목 / §6 ③ (투명 PNG 자리)</p>
+  <p class="desc">홈 화면은 브랜드 고정색(퍼플·오렌지)이라 월별 색을 쓰지 않습니다. 바뀌는 곳은 배지 "1월 대출", 카드 제목 <b>1️⃣🈷️ 힘찬 🌅해돋이</b>, 투명 배경 양 이미지입니다.</p>
+  <div class="home">
+    <div class="hero">
+      <h1>신용 점수가 아니라,<br><em>미션과 대안신용으로 봐요.</em></h1>
+      <div>
+        <div class="live-badge">
+          <div class="top"><div class="live-dot"></div><span class="live-main">1월 대출</span></div>
+          <div class="live-div"></div>
+          <span class="live-sub">신청중</span>
+        </div>
+      </div>
+      <p class="sub">미션 수행이 대출 승인을 보장하지 않으며,<br>심사 결과에 따라 제한될 수 있습니다.</p>
+    </div>
+    <div class="cards">
+      <!-- ③ Red-Lamb_Jan-Loan.png (투명 RGBA) 임시 SVG — 배경판·그림자 없음 -->
+      <svg class="lamb" viewBox="0 0 240 160" aria-label="임시 ③ 홈 카드 이미지(투명 배경)">
+        <circle cx="168" cy="52" r="30" fill="#FF9A3D"/><circle cx="168" cy="52" r="22" fill="#FFB766"/>
+        <g stroke="#FF9A3D" stroke-width="3" stroke-linecap="round"><path d="M168 8v10M168 86v10M124 52h10M202 52h10M137 21l7 7M199 83l7 7M199 21l-7 7M137 83l7-7" transform="translate(0,0)"/></g>
+        <circle cx="62" cy="128" r="22" fill="#b02f2c"/><path d="M46 124 q16 -12 32 0 M44 134 q18 -10 36 0" stroke="#e58b84" stroke-width="2" fill="none"/>
+        <g><circle cx="118" cy="104" r="34" fill="#d4403a"/>
+          <g fill="#e0605a"><circle cx="94" cy="92" r="12"/><circle cx="112" cy="78" r="13"/><circle cx="136" cy="82" r="12"/><circle cx="148" cy="104" r="12"/><circle cx="90" cy="112" r="12"/></g>
+          <ellipse cx="118" cy="116" rx="18" ry="15" fill="#f3d4c0"/><circle cx="110" cy="113" r="2.6" fill="#2B2A33"/><circle cx="126" cy="113" r="2.6" fill="#2B2A33"/><ellipse cx="118" cy="121" rx="4" ry="2.6" fill="#a0453f"/>
+          <ellipse cx="98" cy="134" rx="7" ry="9" fill="#c23a35"/><ellipse cx="138" cy="134" rx="7" ry="9" fill="#c23a35"/></g>
+      </svg>
+      <div class="main-card">
+        <div class="main-tag">☀️ 이달의 대출</div>
+        <div class="main-title">1️⃣🈷️ 힘찬 🌅해돋이</div>
+        <div class="main-sub">이벤트 · 웨이팅 · 롸잇나우</div>
+        <a class="main-btn" href="#" onclick="return false">신청하기 →</a>
+      </div>
+    </div>
+  </div>
+  <p class="desc" style="margin-top:12px">투명 확인: 같은 이미지를 흰색·회색 바탕에 올려도 사각형 판이 보이지 않아야 합니다(프롬프트에 "transparent background" 필수, §6-3).</p>
+  <div class="compare-bg">
+    <div class="chip" style="background:#fff;border:1px solid #ddd"><svg viewBox="0 0 240 160"><use href="#lamb-sym"/></svg><br>흰 바탕</div>
+    <div class="chip" style="background:#cfcfd6"><svg viewBox="0 0 240 160"><use href="#lamb-sym"/></svg><br>회색 바탕</div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><g id="lamb-sym">
+      <circle cx="168" cy="52" r="30" fill="#FF9A3D"/><circle cx="168" cy="52" r="22" fill="#FFB766"/>
+      <circle cx="62" cy="128" r="22" fill="#b02f2c"/>
+      <circle cx="118" cy="104" r="34" fill="#d4403a"/>
+      <g fill="#e0605a"><circle cx="94" cy="92" r="12"/><circle cx="112" cy="78" r="13"/><circle cx="136" cy="82" r="12"/><circle cx="148" cy="104" r="12"/><circle cx="90" cy="112" r="12"/></g>
+      <ellipse cx="118" cy="116" rx="18" ry="15" fill="#f3d4c0"/><circle cx="110" cy="113" r="2.6" fill="#2B2A33"/><circle cx="126" cy="113" r="2.6" fill="#2B2A33"/>
+      <ellipse cx="98" cy="134" rx="7" ry="9" fill="#c23a35"/><ellipse cx="138" cy="134" rx="7" ry="9" fill="#c23a35"/>
+    </g></defs>
+  </svg>
+</div>
+
+</body>
+</html>
