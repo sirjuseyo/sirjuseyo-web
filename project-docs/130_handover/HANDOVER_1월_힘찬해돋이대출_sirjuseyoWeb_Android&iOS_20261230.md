@@ -73,14 +73,14 @@
 
 ## 5. 이미지 에셋 4종 — 경로(⏳ 제작 전, 파일명·규격만 확정)
 
-이미지는 ChatGPT(세리나)가 제작해 대표님이 `monthly-loan/2027-01/assets/` 폴더에 배치할 예정입니다. 아직 제작 전이라 웹 코드에는 아래 파일명으로 경로만 먼저 들어가 있으며, 배치·압축이 끝나면 실측 규격을 갱신하고 배포 후 라이브 URL을 회신합니다.
+이미지는 ChatGPT(세리나)가 제작해 대표님이 `monthly-loan/2027-01/assets/` 폴더에 배치하셨고, ①②④는 JPEG(품질 65)로 재인코딩했습니다(원본 PNG는 12월과 같이 함께 보관). 아래 규격은 실측값이며, 배포 후 라이브 URL을 회신합니다.
 
 | # | 파일명(가칭) | 레포 경로(상대) | 목표 규격 | 모드 | 비고 |
 |---|---|---|---|---|---|
-| ① 히어로 | `Sunrise-Sea_Jan-Loan-001.jpg` | `monthly-loan/2027-01/assets/Sunrise-Sea_Jan-Loan-001.jpg` | 1686×933 | RGB | 동해 해돋이 풍경 |
-| ② 신청 절차 | `Red-Wool-Lamb_Jan-Loan-001.jpg` | `monthly-loan/2027-01/assets/Red-Wool-Lamb_Jan-Loan-001.jpg` | 1686×933 | RGB | 붉은 털실 양 인형 |
-| ③ 홈 카드 | `Red-Lamb_Jan-Loan.png` | `monthly-loan/2027-01/assets/Red-Lamb_Jan-Loan.png` | 1536×1024 | **RGBA 투명 필수** — 반드시 `.png`로 사용(`.jpg`로 쓰면 투명 배경이 흰 사각형이 됨) | 압축하지 않고 원본 그대로 |
-| ④ 앱 배너 | `banner_sunrise-jan-001_gitlab.png`(원본) / 압축본 `.jpg` | `monthly-loan/2027-01/assets/banner_sunrise-jan-001_gitlab.png` / `.jpg` | 1983×793 | RGB | 상품명·"OPEN" 글자는 이미지에 디자인 포함. 대표님이 GitLab 담당자에게 직접 전달 |
+| ① 히어로 | `Sunrise-Sea_Jan-Loan-001.jpg` | `monthly-loan/2027-01/assets/Sunrise-Sea_Jan-Loan-001.jpg` | 1685×933 (실측, JPEG 약 362KB) | RGB | 동해 해돋이 풍경 |
+| ② 신청 절차 | `Red-Wool-Lamb_Jan-Loan-001.jpg` | `monthly-loan/2027-01/assets/Red-Wool-Lamb_Jan-Loan-001.jpg` | 1685×933 (실측, JPEG 약 235KB) | RGB | 붉은 털실 양 인형 |
+| ③ 홈 카드 | `Red-Lamb_Jan-Loan.png` | `monthly-loan/2027-01/assets/Red-Lamb_Jan-Loan.png` | 1536×1024 (실측, PNG 약 2.6MB) | **RGBA 투명 필수** — 반드시 `.png`로 사용(`.jpg`로 쓰면 투명 배경이 흰 사각형이 됨) | 압축하지 않고 원본 그대로 |
+| ④ 앱 배너 | `banner_sunrise-jan-001_gitlab.png`(원본) / 압축본 `.jpg` | `monthly-loan/2027-01/assets/banner_sunrise-jan-001_gitlab.png` / `.jpg` | 1983×793 (실측, 압축본 JPEG 약 326KB) | RGB | 상품명·"OPEN" 글자는 이미지에 디자인 포함. 대표님이 GitLab 담당자에게 직접 전달 |
 
 - 웹 CSS 테마는 "새해 해돋이"(새벽 인디고 `#2F3E6E` 메인 + 해돋이 주황 `#FF9A3D` 포인트)입니다. 앱 쪽 이미지·배너 제작 시 **특정 캐릭터와 닮은 양 디자인을 쓰지 않도록** 주의해 주세요.
 - 원본 PNG는 같은 폴더에 함께 보관됩니다.
