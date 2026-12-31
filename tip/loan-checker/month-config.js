@@ -267,7 +267,41 @@ const MONTH_CONFIGS = {
     ctaText: '1️⃣2️⃣🈷️ merry 🎄X-mas 대출 신청하기 →',
     step4ReviewDisplay: '2027년 1월 1일 ~ 5일',
   },
-  // ← 1월 이후 여기에 추가 (activePeriod.start = 12월 26일, end = 1월 25일)
+  // T-221 WT-221: 1월 힘찬 해돋이 대출 (기획서 PLAN_월별대출_2027년1월_..._v0.3.md §4-1 값 그대로)
+  // 정책: 과거 월 워딩이 현재 월에 노출되면 안 되므로 하드코딩 대신 이 config를 참조한다
+  // ⚠️ 해가 바뀐다 — activePeriod.start·subscribeStart만 2026년이고, 신청은 2027년 1월, 심사·포인트 마감은 2027년 2월
+  // ⚠️ applyPeriod/reviewPeriod는 "웨이팅 전용" 값(§0-3) — 롸잇나우·이벤트·블랙찬스는 연중무휴
+  // ⚠️ month-config.js와 month-config-dev.js 두 파일에 똑같이 넣는다(12월 1차 배포 때 DEV용 파일이 분리됨)
+  '2027-01': {
+    activePeriod: {
+      start: '2026-12-26',  // 2026년 12월 26일 (여기만 2026년)
+      end:   '2027-01-25',  // 2027년 1월 25일
+    },
+    loan: {
+      name: '1️⃣🈷️ 힘찬 🌅해돋이 대출',
+      emoji: '🌅',
+      concept: '힘찬 해돋이',
+    },
+    event: {
+      period: '1월 한정 스페셜티',
+      name: '붉은양🐑대출',
+    },
+    applyPeriod: {
+      start: '2027-01-01',
+      end: '2027-01-25',
+    },
+    reviewPeriod: {
+      start: '2027-02-01',
+      end: '2027-02-05',
+      display: '2027년 2월 1일 ~ 5일 / 매일',
+    },
+    pointDeadline: '2027년 2월 25일',
+    subscribeStart: '2026.12.26',
+    detailUrl: '/monthly-loan/2027-01/',
+    ctaText: '1️⃣🈷️ 힘찬 🌅해돋이 대출 신청하기 →',
+    step4ReviewDisplay: '2027년 2월 1일 ~ 5일',
+  },
+  // ← 2월 이후 여기에 추가 (activePeriod.start = 2027년 1월 26일, end = 2027년 2월 25일)
 };
 
 // ✅ 자동 감지: 오늘이 activePeriod(전월 26일 ~ 당월 25일) 안에 있는 config 선택
